@@ -51,11 +51,11 @@ function fontsSource(): string {
   return found;
 }
 
-const MARK_PATH = "M7 4h18v12l-4.5 9-4.5-9-4.5 9L7 16V4z";
-const MARK_CHECK = "M11.6 11.4 14.4 14.3 21.2 7.4";
+const MARK_PATH = "M6 3H26V16L22 23H20L16 16L12 23H10L6 16Z";
+const MARK_CHECK = "M10 9L14 13L21 6";
 
 export function renderMark(): string {
-  return `<svg class="mark" viewBox="6 3 20 23" width="19" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="${MARK_PATH}"/><path d="${MARK_CHECK}" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<svg class="mark" viewBox="6 3 20 20" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="${MARK_PATH}"/><path d="${MARK_CHECK}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
 export function renderIcons(): string {
@@ -153,7 +153,7 @@ img, svg { max-width: 100%; }
   letter-spacing: -0.04em;
   line-height: 1;
 }
-.mark { width: 19px; height: 22px; max-width: none; flex: none; display: block; color: var(--accent); }
+.mark { width: 26px; height: 26px; max-width: none; flex: none; display: block; color: var(--accent); }
 .nav-links { display: flex; gap: 1.6rem; align-items: center; }
 .nav-links a { color: var(--ink); text-decoration: none; font-weight: 500; }
 .nav-links a[aria-current="page"] { color: var(--accent); }
