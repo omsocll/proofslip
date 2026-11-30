@@ -40,10 +40,13 @@ describe("public site", () => {
     expect(index).toContain(`data-copy="proofslip receipt --repo owner/name --pr 42"`);
     expect(index).toContain("fonts/outfit-800.woff2");
     expect(fs.existsSync(path.join(out, "fonts", "outfit-800.woff2"))).toBe(true);
+    expect(index).toContain('<svg class="mark" viewBox="6 3 20 20" width="26" height="26"');
     expect(index).toContain('<link rel="icon" href="/favicon.svg" type="image/svg+xml">');
     expect(index).toContain('<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">');
     expect(index).toContain('<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">');
-    expect(fs.readFileSync(path.join(out, "favicon.svg"), "utf8")).toContain("#0f5132");
+    const favicon = fs.readFileSync(path.join(out, "favicon.svg"), "utf8");
+    expect(favicon).toContain("#0f5132");
+    expect(favicon).toContain("M6 3H26V16L22 23H20L16 16L12 23H10L6 16Z");
     expect(fs.existsSync(path.join(out, "favicon.png"))).toBe(true);
     expect(fs.existsSync(path.join(out, "apple-touch-icon.png"))).toBe(true);
     const log = fs.readFileSync(path.join(out, "log", "index.html"), "utf8");
